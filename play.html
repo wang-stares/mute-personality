@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>测试中 · 情绪测试宇宙</title>
+<meta name="description" content="20 道题，3 分钟。不登录、不上传，全部在本地算完。">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0A0B'/%3E%3Cpath d='M12 26h8l10-8v28l-10-8h-8z' fill='%23D9FF3D'/%3E%3Cpath d='M38 21l14 22M52 21L38 43' stroke='%23D9FF3D' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="nav">
+  <a class="brand" href="index.html">MUTE<span id="navName">测试</span></a>
+  <nav>
+    <a href="#gallery">16 种类型</a>
+    <a href="index.html">← 三个测试</a>
+  </nav>
+</header>
+
+<main>
+<section id="view-home" class="view on">
+  <div class="wrap"><div class="hero" id="heroWrap"></div></div>
+</section>
+
+<section id="view-test" class="view">
+  <div class="testbar">
+    <div class="wrap">
+      <span id="stepText">01 / 20</span>
+      <div class="pbar"><i id="pbar"></i></div>
+      <span id="pctText">0%</span>
+    </div>
+  </div>
+  <div class="wrap"><div class="qwrap" id="qwrap"></div></div>
+</section>
+
+<section id="loading" class="view">
+  <div>
+    <div class="loadcore" id="loadcore">正在读取你的记录</div>
+    <div class="loadbar"><i></i></div>
+    <div class="loadtip">PLEASE STAND BY</div>
+  </div>
+</section>
+
+<section id="view-result" class="view">
+  <div class="wrap result" id="resultWrap"></div>
+</section>
+
+<section id="view-gallery" class="view">
+  <div class="wrap gallery">
+    <div class="slabel">All 16 types</div>
+    <h2 class="sect-title" id="galTitle">16 种类型，<br>总有一种是你。</h2>
+    <div class="ggrid" id="ggrid"></div>
+    <div class="after" style="margin-top:40px">
+      <a href="index.html">← 三个测试</a>
+      <button data-go="test">直接测一次</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>MUTE UNIVERSE · 2026</span>
+  <span>仅供娱乐 · 不构成任何诊断</span>
+</footer>
+
+<div id="modal"><div class="modalbox"><button class="close" id="modalClose">✕</button><div id="modalBody"></div></div></div>
+
+<div id="posterbox">
+  <button class="posterclose" id="posterClose">✕</button>
+  <canvas id="poster"></canvas>
+  <div class="posterbtns">
+    <a class="btn primary" id="posterDownload" download="结果.png">下载图片</a>
+    <button class="btn ghost" id="posterCopy">复制文案</button>
+  </div>
+  <div class="posterhint">手机上可长按图片保存 · 发出去时别忘了带上你的类型</div>
+</div>
+
+<script src="engine.js"></script>
+<script>
+(function () {
+  var m = /[?&]set=(\w+)/.exec(location.search);
+  var set = m ? m[1] : 'work';
+  var s = document.createElement('script');
+  s.src = (set === 'love' ? 'love.js' : 'work.js');
+  s.onload = function () {
+    if (window.QUIZ) {
+      document.getElementById('navName').textContent = QUIZ.name;
+      document.getElementById('galTitle').innerHTML = '16 种「' + QUIZ.name + '」，<br>总有一种是你。';
+    }
+    QuizEngine.init();
+  };
+  s.onerror = function () {
+    document.getElementById('heroWrap').innerHTML =
+      '<h1>加载失败<br><em>刷新一下试试</em>。</h1><div class="actions"><a class="btn primary" href="index.html">回到首页</a></div>';
+  };
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
