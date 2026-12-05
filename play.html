@@ -93,6 +93,9 @@
       document.getElementById('galTitle').innerHTML = '16 种「' + QUIZ.name + '」，<br>总有一种是你。';
     }
     QuizEngine.init();
+    if (location.hash === '#gallery') {
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    }
   };
   s.onerror = function () {
     document.getElementById('heroWrap').innerHTML =
