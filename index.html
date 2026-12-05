@@ -3,134 +3,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>情绪测试宇宙 · 三个测试，问的其实是同一件事</title>
-<meta name="description" content="静音人格 / 班味耗损 / 亲密关系接收器：三个各 20 题的测试，测出你怎么把情绪收起来、怎么在工位上被抽走、怎么在关系里等一个回应。不登录、不上传。">
+<title>静音人格测试 · 你不是情绪稳定，你只是把崩溃调成了静音</title>
+<meta name="description" content="20 道题，3 分钟，测出你习惯用哪一种方式把「我没事」说出口。16 种静音人格，不登录、不上传，全部在本地算完。">
 <meta name="theme-color" content="#0A0A0B">
 <meta property="og:type" content="website">
-<meta property="og:title" content="三个测试，问的其实是同一件事">
-<meta property="og:description" content="静音人格 / 班味耗损 / 亲密关系接收器 · 48 种类型 + 1 个隐藏人格">
+<meta property="og:title" content="静音人格测试 · 你不是情绪稳定，你只是把崩溃调成了静音">
+<meta property="og:description" content="20 道题，3 分钟，测出你的「静音方式」。16 种静音人格 + 1 个隐藏人格。">
 <meta property="og:url" content="https://wang-stares.github.io/mute-personality/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0A0B'/%3E%3Cpath d='M12 26h8l10-8v28l-10-8h-8z' fill='%23D9FF3D'/%3E%3Cpath d='M38 21l14 22M52 21L38 43' stroke='%23D9FF3D' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
-<style>
-  .uni{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(243,240,233,.14);margin-top:56px}
-  .ucard{border-right:1px solid rgba(243,240,233,.14);padding:32px 30px 26px;display:flex;flex-direction:column;
-    min-height:320px;transition:background .3s;color:inherit;text-decoration:none;position:relative}
-  .ucard:last-child{border-right:0}
-  .ucard:hover{background:#101013}
-  .ucard:hover .uc-foot i{color:#D9FF3D}
-  .uc-top{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.16em;color:#7C7871}
-  .ucard h3{font-family:"Noto Serif SC",serif;font-weight:900;font-size:33px;line-height:1.22;color:#F3F0E9;
-    margin:26px 0 8px;letter-spacing:-.02em}
-  .uc-en{font-size:10.5px;letter-spacing:.28em;color:#D9FF3D}
-  .uc-hook{font-size:14px;line-height:1.9;color:#9C978D;margin-top:22px;flex:1}
-  .uc-foot{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:#6E6B64;
-    margin-top:24px;border-top:1px solid rgba(243,240,233,.1);padding-top:15px}
-  .uc-foot i{font-style:normal;letter-spacing:.08em;color:#F3F0E9}
-  .uhint{margin-top:22px;font-size:12.5px;color:#6E6B64;letter-spacing:.03em;line-height:1.9}
-  @media(max-width:860px){
-    .uni{grid-template-columns:1fr}
-    .ucard{border-right:0;border-bottom:1px solid rgba(243,240,233,.14);min-height:auto;padding:26px 22px 22px}
-    .ucard:last-child{border-bottom:0}
-    .ucard h3{font-size:28px;margin-top:20px}
-  }
-</style>
 </head>
 <body>
 <div class="grain"></div>
 
 <header class="nav">
-  <a class="brand" href="index.html">MUTE<span>情绪测试宇宙</span></a>
+  <a class="brand" href="#/">MUTE<span>静音人格</span></a>
   <nav>
-    <a href="mute.html">静音人格</a>
-    <a href="play.html?set=work">班味耗损</a>
+    <a href="#gallery">16 种静音</a>
+    <a href="#about">关于</a>
   </nav>
 </header>
 
 <main>
-<section class="view on">
+<section id="view-home" class="view on">
   <div class="wrap">
     <div class="hero">
-      <div class="eyebrow"><i></i>Three tests / 2026</div>
-      <h1>三个测试，<br>问的其实是<br><em>同一件事</em>。</h1>
-      <p class="lede">你怎么把情绪收起来。你怎么在工位上被一点点抽走。你怎么在关系里等一个回应。<br>每个 20 道题，3 分钟。不登录、不上传，答案只留在你的浏览器里。</p>
+      <div id="friendbar" class="friendbar" hidden></div>
+      <div class="eyebrow"><i></i>Personality test / 2026</div>
+      <h1>你不是情绪稳定<br>你只是把崩溃<br><em>调成了静音</em>。</h1>
+      <p class="lede">20 道题，3 分钟。测出你习惯用哪一种方式，把「我没事」说出口。<br>不登录、不上传，全部的答案只留在你的手机里。</p>
       <div class="actions">
-        <a class="btn primary" href="mute.html">开始测试 →</a>
-        <a class="btn ghost" href="#why">为什么是这三个</a>
+        <button class="btn primary" data-go="test">开始测试 →</button>
+        <a class="btn ghost" href="#gallery">先看看 16 种静音</a>
       </div>
-      <div class="meta">48 种类型 + 1 个隐藏人格 · 总有一种是你</div>
+      <div class="meta">16 种静音方式 + 1 个隐藏人格 · 你是第几种</div>
     </div>
+  </div>
 
-    <div class="uni">
-      <a class="ucard" href="mute.html">
-        <div class="uc-top"><span>01 / EMOTION</span><span>20 题 · 3 分钟</span></div>
-        <h3>静音人格</h3>
-        <div class="uc-en">MUTE</div>
-        <p class="uc-hook">你不是情绪稳定，你只是把崩溃调成了静音。<br>测的是你习惯用哪一种方式，把「我没事」说出口。</p>
-        <div class="uc-foot"><span>16 种 + 1 隐藏</span><i>开始 →</i></div>
-      </a>
-      <a class="ucard" href="play.html?set=work">
-        <div class="uc-top"><span>02 / WORK</span><span>20 题 · 3 分钟</span></div>
-        <h3>班味耗损</h3>
-        <div class="uc-en">BURN</div>
-        <p class="uc-hook">你不是不想干，你是每天被抽走一点。<br>测的是你在工位上，是怎么把自己耗掉的。</p>
-        <div class="uc-foot"><span>16 种</span><i>开始 →</i></div>
-      </a>
-      <a class="ucard" href="play.html?set=love">
-        <div class="uc-top"><span>03 / RELATION</span><span>20 题 · 3 分钟</span></div>
-        <h3>亲密关系接收器</h3>
-        <div class="uc-en">SIGNAL</div>
-        <p class="uc-hook">你不是不在乎，你只是等对方先开口。<br>测的是你在关系里，是怎么等一个回应的。</p>
-        <div class="uc-foot"><span>16 种</span><i>开始 →</i></div>
-      </a>
-    </div>
-
-    <p class="uhint">三个测试各自独立，也可以只测一个。测完会给你一张可以保存的海报，和一句你大概说不出口的话。</p>
+  <div class="wavewrap">
+    <div class="wave" id="wave"></div>
+    <div class="wavelabel"><span>REC 00:00:00</span><span>NO SIGNAL</span></div>
   </div>
 
   <div class="wrap">
-    <section class="block" id="why">
-      <div class="slabel">Why three</div>
-      <h2 class="sect-title">情绪不会消失，<br>它只是换个地方堵着。</h2>
-      <div class="cols">
-        <div class="col">
-          <div class="num">01</div>
-          <h3>在人前，你调成静音</h3>
-          <p>被否掉方案说「我再改改」，被冒犯先笑一下。情绪在身体里转一圈，最后被你按了静音。</p>
-        </div>
-        <div class="col">
-          <div class="num">02</div>
-          <h3>在工位，你慢慢漏电</h3>
-          <p>不是某一件事压垮你，是每天的会议、周报、已读不回，一点点把你抽干。</p>
-        </div>
-        <div class="col">
-          <div class="num">03</div>
-          <h3>在关系里，你等一个回复</h3>
-          <p>打了又删的那句话，最后没发出去。你不是不在乎，你是把在乎藏在了「随便你」后面。</p>
-        </div>
-      </div>
+    <section class="gut">
+      <p>你有多久，<br>没有在别人面前<br>真正生过气了？</p>
+      <span>不是「有点不爽」，是拍桌子、红眼眶、把话说重的那种。<br>如果你想不起来，这个测试大概就是为你做的。</span>
     </section>
   </div>
 
   <div class="wrap">
     <section class="block">
+      <div class="slabel">Why this test</div>
+      <h2 class="sect-title">你不是没有情绪，<br>你只是学会了先处理场面。</h2>
+      <div class="cols">
+        <div class="col">
+          <div class="num">01</div>
+          <h3>当场，你总是没事</h3>
+          <p>被否掉方案，你说「我再改改」；被冒犯，你先笑一下。情绪在身体里转了一圈，最后被你按了静音。</p>
+        </div>
+        <div class="col">
+          <div class="num">02</div>
+          <h3>回家，你才开始响</h3>
+          <p>关上门的那一刻，台词一句句回来。你在脑子里把那场戏重演了三十遍，每一遍你都赢了。</p>
+        </div>
+        <div class="col">
+          <div class="num">03</div>
+          <h3>久到，你也听不见自己</h3>
+          <p>「你脾气真好」听多了，连你都开始相信。可真正的稳定是从容，不是把音量调到零。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-in" id="ticker"></div>
+  </div>
+
+  <div class="wrap">
+    <section class="block" id="about">
       <div class="slabel">About</div>
-      <h2 class="sect-title">这是玩梗测试，<br>也是几句替你说出口的话。</h2>
+      <h2 class="sect-title">这是一个玩梗测试，<br>也是一句替你说出口的话。</h2>
       <div class="about">
-        <p><strong>不是心理诊断。</strong>没有量表、没有常模、没有专家背书。它只是一面镜子，照出你平时是怎么把自己收起来的。</p>
-        <p><strong>不采集任何数据。</strong>没有服务器、没有埋点、没有登录。所有计算都在你的浏览器里完成，关掉页面就什么都不剩。</p>
+        <p><strong>它不是心理诊断。</strong>没有量表、没有常模、没有专家背书。它只是一面镜子，照出你平时是怎么把情绪收起来的。</p>
+        <p><strong>它不采集任何数据。</strong>没有服务器、没有埋点、没有登录。所有计算都在你的浏览器里完成，关掉页面就什么都不剩。</p>
         <p><strong>如果你最近真的很难。</strong>测试之外，找一个具体的人说一句具体的话，比任何标签都有用。持续低落、失眠、失去兴趣超过两周，请去找专业帮助。</p>
       </div>
     </section>
   </div>
 </section>
+
+<section id="view-test" class="view">
+  <div class="testbar">
+    <div class="wrap">
+      <span id="stepText">01 / 22</span>
+      <div class="pbar"><i id="pbar"></i></div>
+      <span id="pctText">0%</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="qwrap" id="qwrap"></div>
+  </div>
+</section>
+
+<section id="loading" class="view">
+  <div>
+    <div class="loadcore" id="loadcore">正在读取你的静音记录</div>
+    <div class="loadbar"><i></i></div>
+    <div class="loadtip">PLEASE STAND BY</div>
+  </div>
+</section>
+
+<section id="view-result" class="view">
+  <div class="wrap result" id="resultWrap"></div>
+</section>
+
+<section id="view-gallery" class="view">
+  <div class="wrap gallery">
+    <div class="slabel">All 16 types</div>
+    <h2 class="sect-title">16 种静音方式，<br>总有一种是你。</h2>
+    <div class="ggrid" id="ggrid"></div>
+    <p style="margin-top:26px;font-size:13px;color:#6E6B64;letter-spacing:.04em">还有 1 个隐藏人格，不在上面。测到的人不多，测到了也别声张。</p>
+    <div class="after" style="margin-top:40px">
+      <button data-go="home">← 回到首页</button>
+      <button data-go="test">直接测一次</button>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
-  <span>MUTE UNIVERSE · 2026</span>
+  <span>MUTE PERSONALITY TEST · 2026</span>
   <span>仅供娱乐 · 不构成任何诊断</span>
 </footer>
+
+<div id="modal"><div class="modalbox"><button class="close" id="modalClose">✕</button><div id="modalBody"></div></div></div>
+
+<div id="posterbox">
+  <button class="posterclose" id="posterClose">✕</button>
+  <canvas id="poster"></canvas>
+  <div class="posterbtns">
+    <a class="btn primary" id="posterDownload" download="静音人格.png">下载图片</a>
+    <button class="btn ghost" id="posterCopy">复制文案</button>
+  </div>
+  <div class="posterhint">手机上可长按图片保存 · 发出去时别忘了带上你的类型</div>
+</div>
+
+<script src="app.js"></script>
 </body>
 </html>
