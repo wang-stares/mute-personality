@@ -12,26 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Patch typos
         run: |
-          python3 - <<'PY'
-import io, os
-
-rules = {
-    'work.js': [('矦情', '矫情'), ('懋', '怼')],
-    'love.js': [('懋', '怼')],
-}
-changed = []
-for path, pairs in rules.items():
-    if not os.path.exists(path):
-        continue
-    s = open(path, encoding='utf-8').read()
-    t = s
-    for a, b in pairs:
-        t = t.replace(a, b)
-    if t != s:
-        open(path, 'w', encoding='utf-8').write(t)
-        changed.append(path)
-print('changed:', changed)
-PY
+          sed -i 's/矦情/矫情/g; s/懋/怼/g' work.js love.js
           git config user.name "wang-stares"
           git config user.email "3312558464@qq.com"
           git add -A
